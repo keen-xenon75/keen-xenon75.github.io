@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爱吧网_情感交友社区_同城生活与兴趣分享</title>
+<meta name="description" content="爱吧网是面向成年人生活的情感交友社区，提供同城约会、兴趣小组、真实资料审核与安全交友指南，让每一次相遇更真诚。">
+<meta name="keywords" content="爱吧网,情感交友社区,同城约会,兴趣小组,安全交友">
+<link rel="preconnect" href="https://images.unsplash.com">
+<meta property="og:title" content="爱吧网_情感交友社区_同城生活与兴趣分享">
+<meta property="og:description" content="爱吧网是面向成年人生活的情感交友社区，提供同城约会、兴趣小组、真实资料审核与安全交友指南。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M32 50s-16-9-16-20a9 9 0 0 1 16-5 9 9 0 0 1 16 5c0 11-16 20-16 20z' fill='%23e0666f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#1f3a5f;
+  --brand-2:#2e5d8a;
+  --accent:#e0666f;
+  --accent-soft:#fdecee;
+  --ink:#1b2430;
+  --muted:#5b6675;
+  --line:#dde4ec;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --ok:#1f8a70;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(27,36,48,.08);
+  --shadow-hover:0 14px 34px rgba(27,36,48,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.9rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.22rem;letter-spacing:.02em;color:var(--brand);white-space:nowrap}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.85rem}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.2rem;align-items:center}
+nav.main a{padding:.5rem .75rem;border-radius:10px;font-size:.95rem;color:var(--muted);transition:background .2s,color .2s}
+nav.main a:hover,nav.main a:focus-visible{background:var(--accent-soft);color:var(--brand)}
+nav.main a.active{color:var(--brand);font-weight:600;background:var(--accent-soft)}
+.nav-tools{display:flex;align-items:center;gap:.5rem;margin-left:.5rem}
+.search-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45rem .7rem;color:var(--muted);cursor:pointer;font-size:.9rem;transition:.2s}
+.search-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.hamburger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:40px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.hamburger span{width:18px;height:2px;background:var(--brand);display:block;transition:.25s}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.search-panel{display:none;border-bottom:1px solid var(--line);background:#fff}
+.search-panel.open{display:block}
+.search-inner{display:flex;gap:.6rem;padding:.8rem 0;flex-wrap:wrap}
+.search-inner input{flex:1;min-width:200px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:var(--bg)}
+.search-inner input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(46,93,138,.15)}
+.search-inner button{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:.65rem 1.4rem;cursor:pointer;font-size:.95rem;transition:.2s}
+.search-inner button:hover{background:var(--brand-2)}
+.search-hint{font-size:.88rem;color:var(--muted);padding-bottom:.7rem;display:none}
+.search-hint.show{display:block}
+
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#eaf1f8 0%,#f7f2f2 55%,#f5f8fb 100%);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{content:"";position:absolute;right:-8vw;top:-6vw;width:36vw;height:36vw;border-radius:50%;background:radial-gradient(circle,rgba(224,102,111,.16),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand-2);font-size:.82rem;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;letter-spacing:.04em}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.65rem);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--muted);font-size:clamp(.98rem,1.4vw,1.1rem);max-width:52ch;margin:0 0 1.5rem}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:12px;padding:.72rem 1.35rem;font-size:.96rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .2s;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(224,102,111,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(224,102,111,.34)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:clamp(1.25rem,2.4vw,1.65rem);color:var(--brand)}
+.hero-stats div span{font-size:.85rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{position:absolute;left:-10px;bottom:18px;background:#fff;border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow-hover);display:flex;align-items:center;gap:.6rem;font-size:.86rem;max-width:76%}
+.hero-badge .pill{background:var(--ok);color:#fff;border-radius:6px;padding:.12rem .45rem;font-size:.74rem}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,4rem) 0}
+.sec-head{max-width:66ch;margin-bottom:clamp(1.2rem,3vw,2rem)}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.sec-head p{color:var(--muted);margin:0}
+.kicker{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.4rem}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.2rem;transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column;gap:.5rem}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c9d7e6}
+.card .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);font-size:1.15rem}
+.card h3{font-size:1.05rem;margin:0}
+.card p{color:var(--muted);font-size:.93rem;margin:0}
+
+/* stories */
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.tag{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit}
+.tag:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.story:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.story .pic{aspect-ratio:16/10;overflow:hidden}
+.story .pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.story:hover .pic img{transform:scale(1.05)}
+.story .body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.story .meta{font-size:.78rem;color:var(--accent);font-weight:600;letter-spacing:.04em}
+.story h3{font-size:1.02rem;margin:0}
+.story p{font-size:.9rem;color:var(--muted);margin:0;flex:1}
+.story .acts{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;border-top:1px dashed var(--line);padding-top:.65rem}
+.act{border:1px solid var(--line);background:#fff;border-radius:9px;padding:.32rem .7rem;font-size:.83rem;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.2s;font-family:inherit}
+.act:hover{border-color:var(--accent);color:var(--accent)}
+.act.liked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.act.saved{background:#e9f5f1;border-color:var(--ok);color:var(--ok);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:2rem 1rem}
+
+/* split block */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.split ul li{position:relative;padding-left:1.6rem;margin-bottom:.75rem;color:var(--muted)}
+.split ul li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.split ul li strong{color:var(--ink)}
+
+/* numbers band */
+.band{background:var(--brand);color:#fff}
+.band .wrap{padding:clamp(2rem,4vw,3rem) 0}
+.band h2{color:#fff}
+.band .kicker{color:#f6b3b8}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.2rem;margin-top:1rem}
+.num-grid div strong{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);color:#fff}
+.num-grid div span{color:rgba(255,255,255,.78);font-size:.88rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;right:1rem;top:.8rem;font-size:1.6rem;font-weight:800;color:#e8eef6}
+.step h3{font-size:1rem;margin-bottom:.35rem}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:900px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem;transition:border-color .2s}
+details[open]{border-color:#c9d7e6;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:.85rem 0;font-weight:600;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.2rem;font-weight:700;transition:transform .2s}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);font-size:.92rem;margin:0 0 .9rem}
+
+/* footer */
+footer.site{background:#16283f;color:#c6d2e0;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h4{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+footer.site li{margin-bottom:.45rem;font-size:.88rem}
+footer.site a:hover{color:#fff;text-decoration:underline}
+.foot-logo{color:#fff;font-weight:800;font-size:1.15rem;margin-bottom:.6rem;display:block}
+.foot-grid p{font-size:.88rem;color:#9fb0c4;max-width:34ch}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8ea0b6}
+
+/* to-top + toast */
+.to-top{position:fixed;right:1rem;bottom:1rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent)}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .hero-visual img{aspect-ratio:16/9}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .hamburger{display:flex}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem 0 1rem}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch;gap:.1rem;width:92vw;margin-inline:auto}
+  nav.main a{display:block;padding:.7rem .8rem;border-radius:10px}
+  .nav-tools{margin-left:auto}
+  .hero-stats{gap:1rem 1.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"爱吧网",
+  "alternateName":"爱吧网情感交友社区",
+  "url":"https://www.aiba.example/",
+  "description":"爱吧网是面向成年人生活的情感交友社区，提供同城约会、兴趣小组、真实资料审核与安全交友指南。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.aiba.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"爱吧网",
+    "url":"https://www.aiba.example/",
+    "slogan":"让每一次相遇都更真诚"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="爱吧网 首页">
+      <span class="dot" aria-hidden="true">爱</span>爱吧网
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#services" class="active">核心服务</a></li>
+        <li><a href="#stories">真实故事</a></li>
+        <li><a href="#safety">安全交友</a></li>
+        <li><a href="#tips">相处指南</a></li>
+        <li><a href="#steps">加入流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="search-btn" id="searchToggle" aria-expanded="false" aria-controls="searchPanel">🔍 搜索</button>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="search-panel" id="searchPanel">
+    <div class="wrap">
+      <div class="search-inner">
+        <input type="search" id="searchInput" placeholder="输入关键词，如：同城、慢热、徒步、读书会" aria-label="站内搜索关键词">
+        <button id="searchGo" type="button">筛选内容</button>
+      </div>
+      <p class="search-hint" id="searchHint"></p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">情感交友社区 · 真实资料 · 同城约见</span>
+        <h1>爱吧网：让每一次<em>相遇</em>都更真诚</h1>
+        <p class="lead">爱吧网把交友从“刷不完的头像”带回“说得上话的人”。我们以真实资料审核、兴趣小组和同城线下活动为基础，帮助认真生活的人在熟悉的城市里找到频率相近的伙伴。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#steps">了解加入流程</a>
+          <a class="btn btn-ghost" href="#stories">看看真实故事</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>126 城</strong><span>覆盖同城活动</span></div>
+          <div><strong>38 万+</strong><span>通过资料的活跃用户</span></div>
+          <div><strong>92.6%</strong><span>资料一次通过率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=70" alt="几位爱吧网成员在公园长椅上轻松交谈的午后场景" width="1000" height="750" loading="eager">
+        <div class="hero-badge">
+          <span class="pill">已认证</span>
+          <span>本周新增 214 场同城小组活动</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Core Services</span>
+        <h2>爱吧网提供的四类核心服务</h2>
+        <p>我们不做“速配流水线”，而是围绕资料真实、兴趣匹配与线下安全，搭建一套可长期使用的交友基础设施。</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-key="资料 认证 真实">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <h3>真实资料审核</h3>
+          <p>基础资料需经实名与照片双重核验，异常账号会被自动限流。爱吧网坚持“先真实、再匹配”，减少无效寒暄。</p>
+        </article>
+        <article class="card" data-key="兴趣 小组 同城">
+          <div class="ico" aria-hidden="true">🎯</div>
+          <h3>兴趣小组匹配</h3>
+          <p>按运动、阅读、摄影、烹饪等标签组建小组，让你从共同话题开始交流，而不是从尴尬的“在吗”开始。</p>
+        </article>
+        <article class="card" data-key="同城 活动 见面">
+          <div class="ico" aria-hidden="true">🗺️</div>
+          <h3>同城线下活动</h3>
+          <p>城市漫步、手作体验、周末读书会，活动均由本地组员发起，小规模、公开报名，见面更自然。</p>
+        </article>
+        <article class="card" data-key="安全 举报 隐私">
+          <div class="ico" aria-hidden="true">🔒</div>
+          <h3>隐私与安全机制</h3>
+          <p>一键隐藏位置、聊天记录本地留存、举报两小时内响应。安全不是附加项，而是爱吧网的默认设置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Real Stories</span>
+        <h2>爱吧网成员的真实相遇</h2>
+        <p>用标签筛选你关心的类型：点赞、收藏都会即时生效。故事均由成员授权发布。</p>
+      </div>
+      <div class="tags" id="tagBar" role="tablist" aria-label="故事标签筛选">
+        <button class="tag active" data-tag="all" role="tab" aria-selected="true">全部</button>
+        <button class="tag" data-tag="同城" role="tab" aria-selected="false">同城</button>
+        <button class="tag" data-tag="慢热" role="tab" aria-selected="false">慢热</button>
+        <button class="tag" data-tag="运动" role="tab" aria-selected="false">运动</button>
+        <button class="tag" data-tag="兴趣" role="tab" aria-selected="false">兴趣</button>
+      </div>
+      <div class="stories" id="storyList">
+        <article class="story" data-tags="同城 慢热" data-key="同城 慢热 咖啡馆 见面">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="两位爱吧网成员在咖啡馆窗边面对面交流" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <span class="meta">同城 · 慢热</span>
+            <h3>从一周三次的咖啡馆，到一起去买菜</h3>
+            <p>杭州的晓柚与阿舟在同城小组认识，前两周只在公开场合见面。他们形容爱吧网像一个“慢慢来”的入口，把相处拉回了日常。</p>
+            <div class="acts">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="n">128</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="story" data-tags="运动 兴趣" data-key="运动 徒步 兴趣 小组">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=70" alt="爱吧网户外小组在郊野石阶上结伴徒步" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <span class="meta">运动 · 兴趣</span>
+            <h3>一次 6 公里的徒步，聊完了半生经历</h3>
+            <p>成都的“周末石阶”小组每周组织一次轻徒步。成员说，走路时说话不尴尬，节奏一致的人自然会走在一起。</p>
+            <div class="acts">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="n">203</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="story" data-tags="兴趣 慢热" data-key="兴趣 读书会 慢热 安静">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=70" alt="读书会现场成员围坐翻看纸质书并做笔记" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <span class="meta">兴趣 · 慢热</span>
+            <h3>读书会里最安静的那两个人</h3>
+            <p>南京的读书小组每期只邀请 12 人。两位成员最初都很少发言，三个月后却成了固定搭档，一起办起了独立书摊。</p>
+            <div class="acts">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="n">96</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="story" data-tags="同城 运动" data-key="同城 运动 跑步 晨练">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=70" alt="清晨江边慢跑的爱吧网同城跑团成员" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <span class="meta">同城 · 运动</span>
+            <h3>六点半的江边，跑团成了最好的“介绍人”</h3>
+            <p>武汉跑团坚持“先跑五公里，再喝一杯豆浆”。固定时间、固定路线，让陌生感在一次次并肩跑步里自然消退。</p>
+            <div class="acts">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="n">174</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND NUMBERS -->
+  <section class="band" aria-label="平台数据概览">
+    <div class="wrap">
+      <span class="kicker">By The Numbers</span>
+      <h2>用数据说明爱吧网的可靠性</h2>
+      <div class="num-grid">
+        <div><strong>38 万+</strong><span>完成实名资料的活跃成员</span></div>
+        <div><strong>2 小时</strong><span>安全举报平均响应时长</span></div>
+        <div><strong>1.6 万场</strong><span>累计举办同城线下小组活动</span></div>
+        <div><strong>4.8 / 5</strong><span>成员对资料真实度的评分</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="safety">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Safety First</span>
+        <h2>安全交友：爱吧网写进规则的几条底线</h2>
+        <p style="color:var(--muted)">我们相信，安全不是靠一句口号，而是靠可执行的规则和随时可用的工具。以下措施在爱吧网全站默认开启。</p>
+        <ul>
+          <li><strong>实名与照片双重核验</strong>：资料提交后由人工与智能系统共同复核，模糊、拼接、盗图都会被退回。</li>
+          <li><strong>位置模糊保护</strong>：聊天与小组页面默认只显示街区级别位置，精确坐标需本人主动开启。</li>
+          <li><strong>公开场合首次见面</strong>：官方活动全部在公共场地举行，并配备现场联络员。</li>
+          <li><strong>一键举报与快速响应</strong>：骚扰、索要财物、诱导站外转账等行为，两小时内进入处理流程。</li>
+          <li><strong>聊天留证与撤回</strong>：异常对话可一键打包提交，作为后续核实依据。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="爱吧网安全联络员在活动现场为成员核对签到信息" loading="lazy" width="900" height="720">
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Relationship Guide</span>
+        <h2>相处指南：让关系自然生长的三个建议</h2>
+        <p>交友不是竞赛，节奏合拍比进度更快更重要。以下建议来自爱吧网小组长的长期观察。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌱</div>
+          <h3>先建立可预期感</h3>
+          <p>固定频率的联系比突然的热情更让人安心。约定每周一次的共同活动，比连续七天的深夜长聊更容易走到下一步。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>把话题落在具体的事</h3>
+          <p>“你今天吃了什么”比“你在想什么”更容易接话。爱吧网的小组话题卡正是为此设计，让对话有落脚点。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🤝</div>
+          <h3>尊重“下次再说”</h3>
+          <p>明确表达、体面收场是成熟交友的一部分。当对方说“最近比较忙”，请把它当作答案，而不是待解的谜题。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How To Join</span>
+        <h2>加入爱吧网的四步流程</h2>
+        <p>流程公开透明，全程可查看进度。审核不通过时，我们会告诉你具体原因。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>填写基础资料</h3>
+          <p>选择所在城市、年龄段与兴趣标签，补充一段不超过 200 字的自我介绍。</p>
+        </div>
+        <div class="step">
+          <h3>完成实名核验</h3>
+          <p>上传证件与本人照片比对，系统自动校验后进入人工复核，通常 24 小时内完成。</p>
+        </div>
+        <div class="step">
+          <h3>加入兴趣小组</h3>
+          <p>按标签浏览小组，查看近期活动与成员结构，选择三个最想参与的小组。</p>
+        </div>
+        <div class="step">
+          <h3>报名线下活动</h3>
+          <p>在小规模公开活动中见面，签到后可获得同组成员的交流许可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于爱吧网的常见问题</h2>
+        <p>点击问题展开答案，再次点击可收起。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>爱吧网是免费使用的吗？</summary>
+          <p>基础的交友、加入兴趣小组和浏览活动信息完全免费。部分线下活动需要支付场地与物料费用，费用明细会在报名页公开列出，不设隐藏收费项目。</p>
+        </details>
+        <details>
+          <summary>资料审核大概需要多久？</summary>
+          <p>绝大多数资料在 24 小时内完成审核。若照片与证件信息不一致，我们会退回并说明具体原因，修改后可重新提交，不影响账号正常使用。</p>
+        </details>
+        <details>
+          <summary>如何参加同城线下活动？</summary>
+          <p>在小组页查看近期活动，点击报名并填写联系方式。活动名额有限，报名成功后会在活动前 24 小时收到提醒，现场凭签到码入场。</p>
+        </details>
+        <details>
+          <summary>遇到骚扰或不实信息怎么办？</summary>
+          <p>在聊天或资料页点击举报按钮，选择对应类型并提交线索。系统会在两小时内响应，必要时暂停对方账号并保留证据供核实。</p>
+        </details>
+        <details>
+          <summary>我的位置信息会被公开吗？</summary>
+          <p>不会。爱吧网默认展示城市与街区级别信息，精确位置始终由本人掌控，任何情况下都不会自动展示给其他成员。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-logo">爱吧网</span>
+        <p>面向成年人生活的情感交友社区，用真实资料、兴趣小组与同城活动，让每一次相遇都更真诚。</p>
+      </div>
+      <div>
+        <h4>核心服务</h4>
+        <ul>
+          <li><a href="#services">真实资料审核</a></li>
+          <li><a href="#services">兴趣小组匹配</a></li>
+          <li><a href="#services">同城线下活动</a></li>
+          <li><a href="#services">隐私与安全机制</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解我们</h4>
+        <ul>
+          <li><a href="#stories">真实故事</a></li>
+          <li><a href="#safety">安全交友规则</a></li>
+          <li><a href="#tips">相处指南</a></li>
+          <li><a href="#steps">加入流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#faq">举报与投诉</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 爱吧网 · 情感交友社区</span>
+      <span>让每一次相遇都更真诚 · 同城交友与兴趣小组</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* toast */
+  let toastTimer;
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 1900);
+  }
+
+  /* mobile nav */
+  const nav = $('#mainNav'), hb = $('#hamburger');
+  hb.addEventListener('click', ()=>{
+    const open = nav.classList.toggle('open');
+    hb.classList.toggle('open', open);
+    hb.setAttribute('aria-expanded', open);
+  });
+  $$('#mainNav a').forEach(a=>a.addEventListener('click', ()=>{
+    nav.classList.remove('open');
+    hb.classList.remove('open');
+    hb.setAttribute('aria-expanded','false');
+  }));
+
+  /* nav active on scroll */
+  const navLinks = $$('#mainNav a');
+  const sections = navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+en.target.id));
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s=>io.observe(s));
+
+  /* search panel */
+  const panel = $('#searchPanel'), toggle = $('#searchToggle');
+  toggle.addEventListener('click', ()=>{
+    const open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    if(open){ $('#searchInput').focus(); }
+  });
+
+  const hint = $('#searchHint');
+  function filterContent(kw){
+    kw = kw.trim();
+    const allCards = $$('#storyList .story, #services .card');
+    let count = 0;
+    allCards.forEach(el=>{
+      const hay = (el.dataset.key || '') + ' ' + el.textContent;
+      const hit = !kw || hay.toLowerCase().includes(kw.toLowerCase());
+      el.style.display = hit ? '' : 'none';
+      if(hit) count++;
+    });
+    const empty = $('#storyList .empty');
+    if(count === 0){
+      if(!empty){
+        const d = document.createElement('div');
+        d.className = 'empty';
+        d.textContent = '没有找到匹配的内容，换一个关键词试试。';
+        $('#storyList').appendChild(d);
+      }
+    } else if(empty){ empty.remove(); }
+    hint.textContent = kw ? `已按“${kw}”筛选，共找到 ${count} 条相关内容。` : '显示全部内容。';
+    hint.classList.add('show');
+    return count;
+  }
+  $('#searchGo').addEventListener('click', ()=>filterContent($('#searchInput').value));
+  $('#searchInput').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); filterContent(e.target.value); }});
+  $('#searchInput').addEventListener('input', e=>{ if(e.target.value === '') filterContent(''); });
+
+  /* tag filter */
+  const tags = $$('#tagBar .tag');
+  tags.forEach(t=>{
+    t.addEventListener('click', ()=>{
+      tags.forEach(x=>{x.classList.remove('active'); x.setAttribute('aria-selected','false');});
+      t.classList.add('active'); t.setAttribute('aria-selected','true');
+      const tag = t.dataset.tag;
+      let cnt = 0;
+      $$('#storyList .story').forEach(s=>{
+        const ok = tag === 'all' || (s.dataset.tags || '').split(/\s+/).includes(tag);
+        s.style.display = ok ? '' : 'none';
+        if(ok) cnt++;
+      });
+      const empty = $('#storyList .empty');
+      if(cnt === 0 && !empty){
+        const d = document.createElement('div');
+        d.className = 'empty';
+        d.textContent = '这个标签下暂时没有故事，换个分类看看。';
+        $('#storyList').appendChild(d);
+      } else if(cnt > 0 && empty){ empty.remove(); }
+    });
+  });
+
+  /* like / save */
+  $$('.like').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const n = btn.querySelector('.n');
+      const on = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', on);
+      n.textContent = Number(n.textContent) + (on ? 1 : -1);
+      toast(on ? '已点赞这条故事' : '已取消点赞');
+    });
+  });
+  $$('.save').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const on = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      toast(on ? '已收藏，可在个人页查看' : '已取消收藏');
+    });
+  });
+
+  /* back to top */
+  const top = $('#toTop');
+  window.addEventListener('scroll', ()=>{
+    top.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  top.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
